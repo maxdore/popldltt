@@ -3,6 +3,7 @@
 module DLTT.Function where
 
 open import DLTT.Base
+open import DLTT.Examples.Structure using (SbCut)
 
 private
   variable
@@ -54,7 +55,7 @@ module FunBeta {A : ltyp ℓ} {B : A ↦ ltyp} {Δ₀ Δ₁ : sply ℓ} {m : ℕ
   ⊸βRight : (b : (x : A ．) → Δ₀ ⨾ (x ∶ A) ^ m ⊩ B x)
       → ((a , _) : Δ₁ ⊩ A)
     → (Δ₀ ⨾ Δ₁ ^ m ⊩  B a)
-  ⊸βRight b (a , δ₁) = Cut {A = A} {B a} (a , δ₁) (b a)
+  ⊸βRight b 𝓙 = SbCut {A = A} {B} {λ _ → Δ₀} {λ _ → m} 𝓙 b
 
    -- Equality of linear terms is defined as equality of host terms
   ⊸βLeftRight≡ :

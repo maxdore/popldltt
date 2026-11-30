@@ -160,7 +160,7 @@ filter {A = A} {Ainh} p xs =
 
 -- Internalising filter as a function in the empty context
 filterF : {A : ltyp ℓ} {Ainh : A ． }
-  → ◇ ⊩ ⟨ p ∈ (⟨ x ∈ A ⟩^ 0 ⊸ 𝟚ᵒ) ⟩^ 1 ⊸ ( (Listᵒ A / toFrac {A = A} (λ x → ∣ p x ∣)) ⊸ Listᵒ A )
+  → ◇ ⊩ ⟨ p ∈ (⟨ x ∈ A ⟩^ 0 ⊸ 𝟚ᵒ) ⟩^ 1 ⊸ ((Listᵒ A / toFrac {A = A} (λ x → ∣ p x ∣)) ⊸ Listᵒ A )
 filterF {A = A} {Ainh} = ⊸I
   {A = ⟨ x ∈ A ⟩^ 0 ⊸ 𝟚ᵒ}
   {B = λ p → (Listᵒ A / toFrac {A = A} (λ x → ∣ p x ∣)) ⊸ Listᵒ A}

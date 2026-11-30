@@ -11,6 +11,11 @@ private
 ExpSupply : {A : ltyp ℓ} {B : A ↦ ltyp} (x : A ．) → (y : (B x) ．) → sply ℓ
 ExpSupply {A = A} {B} x y = x ∶ A ⨾ y ∶ B x ⨾ x ∶ A
 
+ConvSply : {Δ : sply ℓ} {A : ltyp ℓ} {a : A ．}
+  → Δ ^ ∣ true {ℓ} ∣ ⊩ A
+  → Δ ⊩ A
+ConvSply {A = A} = Coerce {A = A} (unitr' ∘ id)
+
 
 module Coercions where
 
@@ -42,6 +47,9 @@ module Coercions where
 μ zero n = ϵ' n
 μ (suc m) n = ψ' n ∘ (swap ∘ (μ m n ⨾ᶠ id ∘ (swap ∘ ϕ n (m * n))))
 
+μ' : {Δ : sply ℓ} → (m n : ℕ) → (Δ ^ m) ^ n ⇒ Δ ^ (m * n)
+μ' zero n = ϵ n
+μ' (suc m) n = ϕ' n (m * n) ∘ (swap ∘ (μ' m n ⨾ᶠ id ∘ (swap ∘ ψ n)))
 
 module ExpConv where
 
@@ -62,3 +70,11 @@ Varᵒ : (A : ltyp ℓ) → (x : A ．) →
   x ∶ A ⊩ A
 Varᵒ A x = Idᵒ A x
 
+
+-- The familiar cut of linear logic, which substitutes a linear term for a
+-- variable, is Sb with (id , a) followed by Cut
+SbCut : {A : ltyp ℓ} {B : A ↦ ltyp} {Δ₀ : A ． → sply ℓ} {m : A ． → ℕ} {Δ₁ : sply ℓ}
+  → ((a , _) : Δ₁ ⊩ A)
+  → ((x : A ．) → Δ₀ x ⨾ (x ∶ A) ^ m x ⊩ B x)
+  → Δ₀ a ⨾ Δ₁ ^ m a ⊩ B a
+SbCut {A = A} {B} (a , δ) b = Cut {A = A} {B a} (a , δ) (b a)

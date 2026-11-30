@@ -15,7 +15,7 @@ module _
   {A : ltyp ℓ} {B : A ↦ finltyp}
   where
   compspWᵒ : (p : (Wᵒ A B) ．)
-    → (p ∶ Wᵒ A B) ≡ elimW (λ x f Δ → x ∶ A ⨾ ⨂ (B .fst x) (B .snd x) Δ) p
+    → (p ∶ Wᵒ A B) ≡ recW (λ x Δ → x ∶ A ⨾ ⨂ (B .fst x) (B .snd x) Δ) p
   compspWᵒ f = refl
 
 

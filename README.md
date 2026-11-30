@@ -15,7 +15,7 @@ checker for the elaborated system. It contains:
 * all example programs of the paper, e.g. `foldMaybe`, `map`, `quicksort` and
   capture-avoiding substitution `subst` for lambda terms.
 
-Archived version: **https://doi.org/10.5281/zenodo.23241090**.
+Archived version: <https://doi.org/10.5281/zenodo.23241089>.
 Browsable HTML version (the links in the paper point here):
 <https://maxdore.github.io/popldltt/html/DLTT.Everything.html>.
 The archive also contains the same rendering under `html/`.
@@ -144,7 +144,8 @@ Paths are relative to `DLTT/`. Numbers refer to the final version of the paper.
 | §2.1 | The left unitor is derivable using `σ` (swap) | `Base.agda`: `unitl`, `unitl'` |
 | Example 2.3 | Supply for a dependent pair of linear terms | `Examples/Structure.agda`: `ExpSupply` |
 | Definition 2.4 | Exponentiation of supplies and productions by a natural number | `Base.agda`: module `SupplyExp` (`_^_`, …) |
-| Lemma 2.5 | Coercions between exponentiated supplies (ℕ coercions) | `Examples/Structure.agda`: module `Coercions` |
+| Lemma 2.5 | Coercions between exponentiated supplies (ℕ coercions) and their converses | `Examples/Structure.agda`: module `Coercions` (`ϵ`, `ϕ`, `ψ`, `μ` and `ϵ'`, `ϕ'`, `ψ'`, `μ'`) |
+| §2.1 | Conversion for supplies via `Coerce` with `id` | `Examples/Structure.agda`: `ConvSply` |
 | Lemma 2.6 | Derived structural rules | `Examples/Structure.agda`: module `LinearRules` |
 | Example 2.7 | Linear function `snd` on pairs with multiplicity 0 on the first component | `Pair.agda`: module `snd` (`sndᵒ`) |
 | Lemma 2.8 | ⊸β is admissible | `Function.agda`: module `FunBeta` (`⊸βLeft`, `⊸βRight`, `⊸βLeftRight≡`) |
@@ -174,13 +175,14 @@ Paths are relative to `DLTT/`. Numbers refer to the final version of the paper.
 | Definition 4.3 | Fractions of lists | `Base.agda`: module `ListFraction` |
 | Example 4.4 | `toFrac` and induction with fractional multiplicities | `Examples/List.agda`: module `ind` |
 | Lemma 4.5 | An lCwF models fractional lists | `Examples/List.agda`: module `FractionElaboration` |
-| Example 4.6 | `head` with a fractional multiplicity | `Examples/List.agda`: `headF` |
-| Example 4.7 | Quicksort, and a sorting test | `Examples/Quicksort.agda`: `quicksort`, `quicksortF`, `test`; filter: `Examples/List.agda`: `filter` |
+| Example 4.6 | `filter` with a fractional multiplicity | `Examples/List.agda`: `filterF` |
+| Example 4.7 | `head` with a fractional multiplicity | `Examples/List.agda`: `headF` |
+| Example 4.8 | Quicksort, and a sorting test | `Examples/Quicksort.agda`: `quicksort`, `quicksortF`, `test`; filter: `Examples/List.agda`: `filter` |
 | §4.2 | Finite linear types | `Base.agda`: module `FinJoin` |
-| Lemma 4.8 | An lCwF models linear W-types | `W.agda` (`introWᵒ`, `elimWᵒ`, `compWᵒLeft`, `compWᵒRight`) |
-| Example 4.9 | Linear natural numbers as a W-type, and `double` | `Examples/Nat.agda`: `ℕᵒ`, `double`, `test` |
-| Definition 4.10 | Fractions of W-types | `Base.agda`: `Fraction` |
-| Example 4.11 | Lambda terms and substitution | `Examples/Lambda.agda`: `Lambda`, `except`, `subst` |
+| Lemma 4.9 | An lCwF models linear W-types | `W.agda` (`introWᵒ`, `elimWᵒ`, `compWᵒLeft`, `compWᵒRight`) |
+| Example 4.10 | Linear natural numbers as a W-type, and `double` | `Examples/Nat.agda`: `ℕᵒ`, `double`, `test` |
+| Definition 4.11 | Fractions of W-types | `Base.agda`: `Fraction` |
+| Example 4.12 | Lambda terms and substitution | `Examples/Lambda.agda`: `Lambda`, `except`, `subst` |
 
 ### Section 5 (Recovering intuitionistic logic with a bang)
 
@@ -228,6 +230,7 @@ runs the programs inside Agda's type checker:
 
 ```
 DLTT.agda-lib            Agda library file (no dependencies)
+LICENSE                  CC BY 4.0 licence
 Makefile                 make check | html | zip | clean
 scripts/check.sh         full check from scratch (see Section 1)
 scripts/make-zip.sh      builds the archive uploaded to Zenodo
@@ -309,4 +312,7 @@ directory and runs `make check` there. It then generates `html/` and writes
 
 ## Licence
 
-TODO: add a `LICENSE` file (e.g. MIT or BSD-3-Clause).
+This artefact is released under the Creative Commons Attribution 4.0
+International (CC BY 4.0) licence; see `LICENSE` for the full text, also available at
+<https://creativecommons.org/licenses/by/4.0/legalcode>.
+

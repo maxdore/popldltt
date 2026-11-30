@@ -95,6 +95,7 @@ _^_ : sply ℓ → ℕ → sply ℓ
 
 infixr 50 _^_
 
+-- δ ^ m in Definition 2.4, and generalised to ^E in Lemmas 3.6f
 ⇒^ : ∀{ℓ}{Δ₀ Δ₁ : sply ℓ} → (m : ℕ) → Δ₀ ⇒ Δ₁ → (Δ₀ ^ m) ⇒ (Δ₁ ^ m)
 ⇒^ zero δ = id
 ⇒^ (suc m) δ = δ ⨾ᶠ ⇒^ m δ
@@ -242,9 +243,9 @@ Cut : {Δ₀ Δ₁ : sply ℓ} {A B : ltyp ℓ}
 Cut (a , δ₀) (b , δ₁) = b , δ₁ ∘ id ⨾ᶠ ⇒^ _ δ₀
 
 Coerce : {Δ₀ Δ₁ : sply ℓ} {A : ltyp ℓ}
-  (δ : Δ₁ ⇒ Δ₀)
-  → Δ₀ ⊩ A
+  → Δ₀ ⇒ Δ₁
   → Δ₁ ⊩ A
+  → Δ₀ ⊩ A
 Coerce δ₀ (a , δ₁) = a , (δ₁ ∘ δ₀)
 
 Convsply : {Δ₀ Δ₁ : sply ℓ} {A : ltyp ℓ}
